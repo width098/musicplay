@@ -1,0 +1,305 @@
+:root {
+  --bg: #07070b;
+  --bg-soft: #0d0d14;
+  --panel: rgba(255, 255, 255, 0.04);
+  --panel-strong: rgba(255, 255, 255, 0.07);
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.14);
+  --text: #f3f3f7;
+  --text-2: #a3a3b8;
+  --text-3: #6c6c80;
+  --accent: #a78bfa;
+  --accent-2: #38bdf8;
+  --accent-soft: rgba(167, 139, 250, 0.16);
+  --danger: #fb7185;
+  --gradient: linear-gradient(120deg, #a78bfa 0%, #f472b6 48%, #38bdf8 100%);
+  --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.55);
+  --radius-lg: 20px;
+  --radius: 14px;
+  --radius-sm: 10px;
+  --player-height: 96px;
+  --sidebar-width: 256px;
+  color-scheme: dark;
+  font-synthesis: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', 'PingFang SC', 'HarmonyOS Sans SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif;
+  color: var(--text);
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(ellipse 60% 50% at 12% 0%, rgba(110, 76, 200, 0.28) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 92% 6%, rgba(14, 116, 144, 0.24) 0%, transparent 55%),
+    radial-gradient(ellipse 70% 60% at 60% 110%, rgba(190, 60, 130, 0.12) 0%, transparent 60%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  border: none;
+  background: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+input {
+  font: inherit;
+  color: inherit;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+::selection {
+  background: rgba(167, 139, 250, 0.35);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  border: 3px solid transparent;
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.22);
+  background-clip: padding-box;
+}
+
+:focus-visible {
+  outline: 2px solid rgba(167, 139, 250, 0.7);
+  outline-offset: 2px;
+}
+
+/* ---------- 通用组件 ---------- */
+
+.icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  color: var(--text-2);
+  transition: color 0.18s ease, background 0.18s ease, transform 0.18s ease;
+}
+
+.icon-button:hover {
+  color: var(--text);
+  background: var(--panel-strong);
+}
+
+.icon-button:active {
+  transform: scale(0.94);
+}
+
+.icon-button.is-active {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.primary-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 20px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #14101f;
+  background: var(--gradient);
+  box-shadow: 0 8px 24px rgba(167, 139, 250, 0.28);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+}
+
+.primary-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 30px rgba(167, 139, 250, 0.38);
+  filter: brightness(1.04);
+}
+
+.ghost-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 18px;
+  border-radius: 999px;
+  font-size: 13px;
+  color: var(--text);
+  border: 1px solid var(--line-strong);
+  background: rgba(255, 255, 255, 0.03);
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+.ghost-button:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+.section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 36px 0 16px;
+}
+
+.section-head h2 {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.section-head p {
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--text-3);
+}
+
+.section-more {
+  font-size: 13px;
+  color: var(--text-2);
+  transition: color 0.18s ease;
+}
+
+.section-more:hover {
+  color: var(--accent);
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 72px 20px;
+  border-radius: var(--radius-lg);
+  border: 1px dashed var(--line);
+  background: rgba(255, 255, 255, 0.015);
+  text-align: center;
+  color: var(--text-3);
+}
+
+.empty-state h3 {
+  font-size: 16px;
+  color: var(--text);
+  font-weight: 600;
+}
+
+.empty-state p {
+  font-size: 13px;
+  max-width: 320px;
+  line-height: 1.7;
+}
+
+/* 弹出面板通用 */
+.floating-panel {
+  position: fixed;
+  right: 20px;
+  bottom: calc(var(--player-height) + 16px);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--line);
+  background: rgba(16, 16, 24, 0.92);
+  backdrop-filter: blur(24px);
+  box-shadow: var(--shadow-lg);
+  z-index: 60;
+}
+
+/* toast */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--player-height) + 28px);
+  transform: translateX(-50%);
+  padding: 10px 20px;
+  border-radius: 999px;
+  font-size: 13px;
+  color: var(--text);
+  background: rgba(28, 28, 40, 0.94);
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  z-index: 90;
+  backdrop-filter: blur(12px);
+}
+
+.toast-enter-active,
+.toast-leave-active {
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.toast-enter-from,
+.toast-leave-to {
+  opacity: 0;
+  transform: translateX(-50%) translateY(8px);
+}
+
+.panel-enter-active,
+.panel-leave-active {
+  transition: opacity 0.24s ease, transform 0.24s ease;
+}
+
+.panel-enter-from,
+.panel-leave-to {
+  opacity: 0;
+  transform: translateY(12px) scale(0.98);
+}
+
+.page-fade-enter-active,
+.page-fade-leave-active {
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.page-fade-enter-from {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.page-fade-leave-to {
+  opacity: 0;
+}
+
+@media (max-width: 1080px) {
+  :root {
+    --sidebar-width: 220px;
+  }
+}
